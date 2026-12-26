@@ -185,3 +185,24 @@ const EXEMPLES=[
  ex('Dimanche',5,'maj',IDEES[3][2],[[1,5,1],[2,3,2],[4,4,3],[8,6,2],[10,3,2],[12,4,4],[16,2,3],[19,4,1],[20,6,4],[25,7,1],[26,5,2],[28,2,4]],2,{snd:'orgue',bpm:78,glide:240,cut:50,rev:40,kit:'lofi',swing:40,lead:'flute'}),
  ex('Minuit passé',9,'min',IDEES[4][2],[[0,4,1],[1,4,1],[2,2,2],[6,1,1],[7,2,1],[8,5,3],[12,4,1],[14,2,2],[16,3,3],[20,5,4],[24,4,4],[28,1,4]],3,{bpm:140,cut:42,rev:50,kit:'t808',lead:'cloche',pump:0}),
  ex('Apesanteur',3,'maj',IDEES[5][2],[[0,4,6],[8,2,6],[16,4,4],[20,6,4],[24,3,8]],0,{snd:'verre',bpm:66,glide:560,cut:70,rev:80,pump:0,lead:'flute'})];
+
+// ---------- Musiques de la galerie
+// Mélodie en texte : « degré:durée » en croches, « - » pour un silence, « | » entre les mesures.
+const suite=t=>{let s=0;return t.split(/[\s|]+/).flatMap(x=>{const [d,l]=x.split(':'),n=[s,+d,+l];s+=+l;return d==='-'?[]:[n]})};
+const mu=(nom,key,mode,ch,mel,dr,r)=>propre({nom,key,mode,ch:ch.map(([a,q,b=4,ba])=>({r:mod(a+key,12),q,b,...(ba!=null&&{ba:mod(ba+key,12)})})),mel:suite(mel),dr:{...vide(),...dr},...r});
+const MUSIQUES={
+paysages:[
+ mu('Au-dessus des nuages',2,'maj',[[0,'add9'],[7,'maj',4,11],[9,'m7'],[5,'maj7'],[0,'add9'],[7,'sus4'],[5,'maj7'],[5,'add9']],'4:6 2:2|4:4 8:4|7:6 5:2|4:8|4:4 7:4|8:6 4:2|5:4 4:4|4:8',{},{bpm:72,glide:480,cut:48,rev:75,pump:0,lead:'flute'}),
+ mu('Marée basse',5,'maj',[[0,'maj9'],[9,'m7'],[5,'maj7'],[7,'sus4'],[0,'maj9'],[9,'m7'],[5,'maj7'],[7,'sus4']],'-:2 4:2 6:4|4:4 2:4|2:2 4:2 5:4|4:8|-:2 4:2 8:4|7:4 4:4|5:3 4:1 2:4|1:8',{},{snd:'verre',arr:'arp',bpm:66,glide:300,cut:66,rev:75,pump:0,lead:'cloche'}),
+ mu('Crête au matin',4,'min',[[0,'min'],[8,'maj7'],[3,'maj'],[10,'maj'],[5,'m7'],[8,'maj'],[10,'sus4'],[10,'maj']],'4:6 7:2|7:4 4:4|6:6 4:2|8:4 6:4|9:4 7:4|7:4 5:4|9:6 6:2|8:4 6:4',RYTHME[6][1],{bpm:88,glide:260,cut:52,rev:60,pump:0,vd:62}),
+ mu('Route du désert',9,'min',[[0,'m7'],[10,'maj'],[8,'maj7'],[7,'m7'],[0,'m7'],[10,'maj'],[8,'maj7'],[7,'m7']],'0:3 2:3 4:2|3:3 1:3 3:2|2:4 4:4|1:8|0:3 2:3 7:2|6:3 4:3 3:2|4:6 2:2|1:4 -:4',RYTHME[2][1],{snd:'orgue',bpm:92,glide:200,cut:46,rev:50,pump:10,kit:'lofi',swing:30,vd:65}),
+ mu('Nuit polaire',1,'min',[[0,'m9'],[8,'maj7'],[5,'m7'],[10,'sus4'],[0,'m9'],[3,'maj7'],[8,'maj7'],[7,'m7']],'-:4 4:4|2:8|-:4 7:4|6:8|8:4 7:4|6:4 4:4|2:6 4:2|1:8',{},{snd:'verre',bpm:60,glide:600,cut:58,rev:90,pump:0,lead:'flute'})],
+reportage:[
+ mu('Enquête',2,'min',[[0,'min'],[0,'sus4'],[8,'maj'],[5,'min'],[0,'min'],[10,'maj'],[8,'maj7'],[7,'7']],'0:1 4:1 2:1 4:1 0:1 4:1 2:2|0:1 4:1 3:1 4:1 0:1 4:1 3:2|0:1 5:1 2:1 5:1 0:1 5:1 2:2|0:1 5:1 3:1 5:1 0:1 5:1 3:2|0:1 4:1 2:1 4:1 0:1 4:1 2:2|1:1 6:1 3:1 6:1 1:1 6:1 3:2|2:1 5:1 4:1 5:1 2:1 5:1 4:2|1:2 3:2 4:4',{k:'1000000010000000',h:'0010001000100010'},{bpm:102,glide:120,cut:34,rev:45,pump:15,lead:'cloche',vd:60}),
+ mu('Portrait',7,'maj',[[0,'maj'],[4,'m7'],[5,'maj7'],[7,'sus4'],[9,'m7'],[4,'m7'],[5,'maj7'],[7,'maj']],'2:3 4:1 4:4|6:3 4:1 2:4|2:3 4:1 5:4|4:8|7:3 5:1 4:4|6:4 4:4|5:3 4:1 2:4|1:8',{h:'0000100000001000'},{snd:'verre',arr:'arp',bpm:80,glide:220,cut:62,rev:50,pump:0,lead:'flute',kit:'lofi',vd:45}),
+ mu('La ville s\u2019éveille',10,'maj',[[5,'maj7'],[7,'maj'],[4,'m7'],[9,'m7'],[5,'maj7'],[7,'maj'],[4,'m7'],[9,'m7']],'2:2 4:1 5:3 4:2|4:2 1:1 4:3 8:2|6:2 4:1 2:3 4:2|5:4 4:2 2:2|2:2 4:1 5:3 7:2|8:2 6:1 4:3 1:2|2:2 4:1 6:3 4:2|7:6 -:2',RYTHME[4][1],{snd:'verre',arr:'pulse',bpm:112,glide:120,cut:74,rev:40,pump:25,lead:'cloche'}),
+ mu('Compte à rebours',0,'min',[[0,'min'],[8,'maj'],[3,'maj'],[10,'maj'],[0,'min'],[8,'maj'],[3,'maj'],[10,'maj']],'0:3 2:3 4:2|5:3 4:3 2:2|4:3 6:3 4:2|3:3 1:3 6:2|7:3 4:3 2:2|7:3 5:3 4:2|6:3 4:3 2:2|8:4 6:4',RYTHME[5][1],{snd:'super',arr:'pulse',bpm:128,glide:80,cut:56,rev:35,pump:55})],
+classiques:[
+ mu('Ode à la joie, Beethoven',2,'maj',[[0,'maj'],[7,'maj'],[9,'min'],[7,'maj'],[0,'maj'],[7,'maj'],[9,'min'],[7,'maj',2],[0,'maj',2]],'2:2 2:2 3:2 4:2|4:2 3:2 2:2 1:2|0:2 0:2 1:2 2:2|2:3 1:1 1:4|2:2 2:2 3:2 4:2|4:2 3:2 2:2 1:2|0:2 0:2 1:2 2:2|1:3 0:1 0:4',RYTHME[4][1],{snd:'orgue',bpm:108,glide:140,cut:60,rev:45,pump:15,vd:55}),
+ mu('Canon, Pachelbel',2,'maj',[0,1].flatMap(()=>[[0,'maj',2],[7,'maj',2],[9,'min',2],[4,'min',2],[5,'maj',2],[0,'maj',2],[5,'maj',2],[7,'maj',2]]),'9:4 8:4|7:4 6:4|5:4 4:4|5:4 6:4|7:4 6:4|5:4 4:4|3:4 2:4|3:4 1:4',{},{snd:'verre',arr:'arp',bpm:76,glide:160,cut:66,rev:60,pump:0,lead:'flute'}),
+ mu('Largo du Nouveau Monde, Dvořák',1,'maj',[[0,'maj'],[9,'min'],[5,'maj7'],[7,'maj'],[0,'maj'],[9,'min'],[5,'maj',2],[7,'maj',2],[0,'maj']],'2:3 4:1 4:4|2:3 1:1 0:4|1:3 2:1 4:3 2:1|1:8|2:3 4:1 4:4|2:3 1:1 0:4|1:3 2:1 1:3 0:1|0:8',{},{bpm:62,glide:380,cut:44,rev:70,pump:0,lead:'flute'})]};

@@ -17,7 +17,10 @@ button{border:0;background:none;padding:0;cursor:pointer}button:disabled{opacity
 nav.haut{display:flex;align-items:center;gap:28px;height:68px;font-weight:500}nav.haut .marque{margin-right:auto}
 .marque{font-size:21px;font-weight:600;letter-spacing:-.045em}
 canvas{display:block;width:100%}
-footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:36px;color:var(--doux);font-size:15px}footer span{margin-right:auto}
+footer{border-top:1px solid var(--trait);padding-block:52px 60px;display:grid;grid-template-columns:1fr 1fr;gap:44px 24px}
+.qui{grid-column:1/-1;display:grid;gap:14px;justify-items:start;align-content:start}.qui .marque{font-size:30px}.qui p{color:var(--doux);max-width:24em}
+footer nav{display:grid;align-content:start;justify-items:start}footer h3{font-size:16px;margin-bottom:8px}footer nav a{color:var(--doux);min-height:44px;display:flex;align-items:center}footer nav a:hover{color:var(--encre)}
+@media (min-width:800px){footer{grid-template-columns:2fr 1fr 1fr}.qui{grid-column:auto}}
 #toast{position:fixed;left:50%;bottom:104px;translate:-50% 0;background:var(--encre);color:var(--fond);padding:12px 18px;border-radius:22px;font-size:15px;z-index:20;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);width:max-content}
 #toast:empty{display:none}#toast button{font-weight:600;padding:6px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

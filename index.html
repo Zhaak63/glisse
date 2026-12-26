@@ -20,7 +20,7 @@
 <script>try{if(localStorage.getItem('glisse-theme')==='clair')document.documentElement.dataset.theme='clair'}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 .hero{min-height:100svh;display:grid;grid-template-rows:auto auto minmax(300px,1fr)}
 .hero header{padding-block:clamp(28px,7vh,84px) 0;display:grid;gap:26px}.hero h1{max-width:9em}
@@ -42,8 +42,12 @@
 <section class="partie large"><div class="mots"><h2>Pose une mélodie sans fausse note</h2><p>La grille ne contient que les notes de ta tonalité. Touche une case, allonge-la du doigt, et change de tonalité quand tu veux : tout suit.</p></div><canvas id="mel" role="img" aria-label="Grille de mélodie"></canvas></section>
 <section class="partie large"><div class="mots"><h2>Ajoute une batterie</h2><p>House, trap, boom bap ou techno en un geste. Ensuite, modifie chaque coup, le swing et le kit.</p></div><canvas id="bat" role="img" aria-label="Grille de batterie"></canvas></section>
 <section class="fins large"><h2>Repars avec</h2><ul><li><b>Vidéo</b><span>Verticale, avec les lignes animées, prête pour TikTok.</span></li><li><b>WAV</b><span>La boucle entière, pour un montage ou un sample.</span></li><li><b>MIDI</b><span>Accords, mélodie et batterie, à ouvrir dans FL Studio ou Ableton.</span></li><li><b>Lien</b><span>Celui qui l'ouvre tombe sur ton projet et peut le continuer.</span></li></ul><div class="cta"><a class="b" href="studio.html">Ouvrir le studio</a><a class="b clair" href="galerie.html">Écouter la galerie</a></div></section>
-<footer class="large"><span>Gratuit et sans compte. Tes projets restent dans ton navigateur.</span><a href="galerie.html">Galerie</a><a href="studio.html">Studio</a></footer>
-<script src="moteur.js?v=3"></script>
+<footer class="large">
+ <div class="qui"><b class="marque">Glisse</b><p>Fait par Zhaak. Gratuit et sans compte, tes projets restent dans ton navigateur.</p><a class="b petit" href="https://discord.gg/ApTpBrPp7D" target="_blank" rel="noopener">Rejoindre le Discord</a></div>
+ <nav aria-label="Le site"><h3>Le site</h3><a href="studio.html">Studio</a><a href="galerie.html">Galerie</a><a href="https://github.com/Zhaak63/glisse" target="_blank" rel="noopener">Code source</a><a href="https://github.com/Zhaak63/glisse/issues/new?labels=bug" target="_blank" rel="noopener">Signaler un problème</a></nav>
+ <nav aria-label="Zhaak"><h3>Zhaak</h3><a href="https://discord.gg/ApTpBrPp7D" target="_blank" rel="noopener">Discord</a><a href="https://github.com/Zhaak63" target="_blank" rel="noopener">GitHub</a><a href="https://www.tiktok.com/@wumi.fr" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/ZhaakArt" target="_blank" rel="noopener">X</a><a href="https://wumi.fr" target="_blank" rel="noopener">Wumi, mon bot Discord</a></nav>
+</footer>
+<script src="moteur.js?v=4"></script>
 <script>
 {
 const L=new Lecteur(EXEMPLES[1]),S=L.S,fixe=matchMedia('(prefers-reduced-motion:reduce)').matches;L.pos=9;
