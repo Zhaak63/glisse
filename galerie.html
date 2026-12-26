@@ -20,7 +20,7 @@
 <script>try{if(localStorage.getItem('glisse-theme')==='clair')document.documentElement.dataset.theme='clair'}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <style>
 header{padding-block:clamp(28px,6vw,72px) clamp(28px,4vw,52px)}h1{font-size:clamp(44px,8vw,88px)}
 .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px}.bar h2{font-size:26px}.bar div{display:flex;gap:18px}.bar button{color:var(--doux);font-weight:500;min-height:44px}.bar [aria-pressed=true]{color:var(--encre)}
@@ -36,11 +36,12 @@ main{display:flex;flex-direction:column}section{padding-bottom:64px;scroll-margi
 </head>
 <body>
 <nav class="haut large"><a class="marque" href="./">Glisse</a><a href="galerie.html" aria-current="page">Galerie</a><a href="studio.html">Studio</a><button class="rond" id="theme" style="margin:0 -11px 0 -14px"></button></nav>
-<header class="large"><h1>Écoute, puis continue</h1><div class="aller"><a href="#paysages">Paysages</a><a href="#reportage">Reportage</a><a href="#classiques">Classiques</a><a href="#creations">Vos créations</a></div></header>
+<header class="large"><h1>Écoute, puis continue</h1><div class="aller"><a href="#paysages">Paysages</a><a href="#reportage">Reportage</a><a href="#annees80">Années 80</a><a href="#classiques">Classiques</a><a href="#creations">Vos créations</a></div></header>
 <main class="large">
 <section id="creations" class="vide"><div class="bar"><h2>Vos créations</h2><div id="tri" hidden><button data-t="at" aria-pressed="true">Récentes</button><button data-t="j" aria-pressed="false">Aimées</button></div></div><p id="etat">Chargement…</p><div id="pub"></div></section>
 <section id="paysages"><div class="bar"><h2>Pour des paysages</h2></div><div id="l-paysages"></div></section>
 <section id="reportage"><div class="bar"><h2>Pour un reportage</h2></div><div id="l-reportage"></div></section>
+<section id="annees80"><div class="bar"><h2>Synthé années 80</h2></div><div id="l-annees80"></div></section>
 <section id="classiques"><div class="bar"><h2>Des classiques</h2></div><div id="l-classiques"></div></section>
 <section id="exemples"><div class="bar"><h2>Exemples du studio</h2></div><div id="l-exemples"></div></section>
 </main>
@@ -49,7 +50,7 @@ main{display:flex;flex-direction:column}section{padding-bottom:64px;scroll-margi
  <nav aria-label="Le site"><h3>Le site</h3><a href="studio.html">Studio</a><a href="galerie.html">Galerie</a><a href="https://github.com/Zhaak63/glisse" target="_blank" rel="noopener">Code source</a><a href="https://github.com/Zhaak63/glisse/issues/new?labels=bug" target="_blank" rel="noopener">Signaler un problème</a></nav>
  <nav aria-label="Zhaak"><h3>Zhaak</h3><a href="https://discord.gg/ApTpBrPp7D" target="_blank" rel="noopener">Discord</a><a href="https://github.com/Zhaak63" target="_blank" rel="noopener">GitHub</a></nav>
 </footer>
-<script src="moteur.js?v=4"></script>
+<script src="moteur.js?v=5"></script>
 <script>
 {
 let actif=null;const dessins=new Set();boutonTheme(()=>dessins.forEach(t=>t.f?.()));
