@@ -9,7 +9,7 @@
 <script>try{if(localStorage.getItem('glisse-theme')==='clair')document.documentElement.dataset.theme='clair'}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 header{padding-block:clamp(28px,6vw,72px) clamp(28px,4vw,52px)}h1{font-size:clamp(44px,8vw,88px)}
 .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px}.bar h2{font-size:26px}.bar div{display:flex;gap:18px}.bar button{color:var(--doux);font-weight:500;min-height:44px}.bar [aria-pressed=true]{color:var(--encre)}
@@ -29,14 +29,14 @@ section{padding-bottom:64px}#etat{color:var(--doux);border-top:1px solid var(--t
 <section><div class="bar"><h2>Exemples du studio</h2></div><div id="exe"></div></section>
 </main>
 <footer class="large"><span>Pour publier, ouvre Exporter dans le studio.</span><a href="studio.html">Studio</a></footer>
-<script src="moteur.js"></script>
+<script src="moteur.js?v=3"></script>
 <script>
 {
 let actif=null;const dessins=new Set();boutonTheme(()=>dessins.forEach(t=>t.f?.()));
 function carte({s,par,lien,j}){const a=document.createElement('article'),L=new Lecteur(s);L.pos=L.P.start[1]?L.P.start[1]+5:5;a.innerHTML='<button class="jouer"></button><div><h3></h3><p></p></div><canvas aria-hidden="true"></canvas><div class="liens"><a>Ouvrir dans le studio</a></div>';
   a.querySelector('h3').textContent=s.nom;a.querySelector('p').textContent=(par?par+', ':'')+nomTon(s)+', '+s.bpm+' BPM';a.querySelector('.liens a').href='studio.html#'+coder(s);
   if(lien){const l=document.createElement('a');l.href=lien;l.target='_blank';l.rel='noopener';l.textContent=j?`Aimer (${j})`:'Aimer';a.querySelector('.liens').append(l)}
-  const b=a.querySelector('.jouer'),t=toile(a.querySelector('canvas'),(c,w,h)=>rubans(c,0,0,w,h,L,{ep:5,vue:w>600?80:52,ph:.3}));const im=()=>{if(!L.joue)return;L.maj();t.f();requestAnimationFrame(im)};
+  const b=a.querySelector('.jouer'),t=toile(a.querySelector('canvas'),(c,w,h)=>rubans(c,0,0,w,h,L,{ep:5,vue:w>600?80:52,ph:.3}));const im=x=>{if(!L.joue)return;if(tropTot(x))return requestAnimationFrame(im);L.maj();t.f();requestAnimationFrame(im)};
   dessins.add(t);
   (L.onetat=()=>{b.innerHTML=ic(L.joue?'stop':'lire');b.setAttribute('aria-label',(L.joue?'Arrêter ':'Écouter ')+s.nom);if(L.joue)requestAnimationFrame(im);else t.f?.()})();
   b.onclick=()=>{if(L.joue)return L.stop();if(actif&&actif!==L&&actif.joue)actif.stop();actif=L;L.lire(L.neuf?undefined:0);L.neuf=1};return a}

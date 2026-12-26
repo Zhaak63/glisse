@@ -9,7 +9,7 @@
 <script>try{if(localStorage.getItem('glisse-theme')==='clair')document.documentElement.dataset.theme='clair'}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
 html,body{height:100%}body{display:grid;height:100dvh;overflow:hidden;grid-template:"top" 56px "scene" minmax(210px,36%) "bande" auto "pan" minmax(0,1fr) "nav" auto/minmax(0,1fr)}
 #top{grid-area:top;display:flex;align-items:center;padding:0 10px 0 18px;gap:2px}
@@ -107,7 +107,7 @@ dialog{background:var(--leve);border:0;padding:22px 20px calc(24px + env(safe-ar
 <div id="rec" hidden><canvas width="720" height="1280"></canvas><p>Enregistrement en cours, garde la page ouverte.</p><button class="b clair" id="stoprec">Annuler</button></div>
 <div id="toast" role="status"></div>
 
-<script src="moteur.js"></script>
+<script src="moteur.js?v=3"></script>
 <script>
 {
 // ---------- Projets
@@ -150,7 +150,7 @@ function ecran(){
   $('ton').innerHTML=tons.map(([i,n])=>`<option value="${i}">${n}</option>`).join('');$('ton').value=S.key;$('mode').value=S.mode;$('fr').value=S.fr;
   const j=JSON.stringify(S.dr);[...$('ryt').children].forEach((b,i)=>b.setAttribute('aria-pressed',JSON.stringify(rythme(i))===j));
   document.querySelectorAll('.bat div').forEach(d=>[...d.children].forEach((b,i)=>b.setAttribute('aria-pressed',S.dr[d.dataset.p][i]==='1')));
-  Object.keys(CURS).forEach(curs);$('undo').disabled=!av.length;$('redo').disabled=!ap.length;guitare();dessine()}
+  Object.keys(CURS).forEach(curs);$('undo').disabled=!av.length;$('redo').disabled=!ap.length;guitare();cla.f?.();dessine()}
 function applique(){const p=cherche();p.s=S;p.at=Date.now();L.mettre(S);garde();ecran()}
 function modif(fn){const a=JSON.stringify(S);fn();valide(a)}
 function valide(a){if(JSON.stringify(S)===a)return;av.push(a);if(av.length>100)av.shift();ap=[];S=structuredClone(S);applique()}
@@ -160,11 +160,11 @@ $('undo').onclick=()=>saute(av,ap);$('redo').onclick=()=>saute(ap,av);
 // ---------- Dessin
 const scene=toile($('st'),(c,w,h)=>{const m=w>720?90:56;rubans(c,0,m,w,h-m,L,{noms:1,notes:h-m>160,ep:w>720?7:5.5})});
 const cla=toile($('cla'),(c,w,h)=>clavier(c,0,0,w,h,L.P.notes[sel],TH()));
-let on=-1,vu='',opas=-1;
-function dessine(){scene.f();const i=quel(L.P,L.pos);$('nom').textContent=nomAccord(S,S.ch[i]);if(i!==on||!$('bande').querySelector('.on')){on=i;[...$('bande').children].forEach((b,j)=>b.classList.toggle('on',j===i));if(L.joue){const b=$('bande').children[i],B=$('bande');if(b.offsetLeft-B.offsetLeft<B.scrollLeft||b.offsetLeft-B.offsetLeft+b.offsetWidth>B.scrollLeft+B.clientWidth)B.scrollLeft=b.offsetLeft-B.offsetLeft-18}}
-  if(vue==='accords')cla.f();if(vue==='melodie')grille.f();
+let nomVu='',on=-1,vu='',opas=-1;
+function dessine(){scene.f();const i=quel(L.P,L.pos);const na=nomAccord(S,S.ch[i]);if(na!==nomVu)$('nom').textContent=nomVu=na;if(i!==on||!$('bande').querySelector('.on')){on=i;[...$('bande').children].forEach((b,j)=>b.classList.toggle('on',j===i));if(L.joue){const b=$('bande').children[i],B=$('bande');if(b.offsetLeft-B.offsetLeft<B.scrollLeft||b.offsetLeft-B.offsetLeft+b.offsetWidth>B.scrollLeft+B.clientWidth)B.scrollLeft=b.offsetLeft-B.offsetLeft-18}}
+  if(vue==='accords'&&!L.joue)cla.f();if(vue==='melodie')grille.f();
   if(vue==='batterie'){const p=L.joue?Math.floor(mod(L.pos,L.P.total))%16:-1;if(p!==opas){opas=p;document.querySelectorAll('.bat .ici').forEach(b=>b.classList.remove('ici'));if(p>=0)document.querySelectorAll('.bat div').forEach(d=>{if(S.dr[d.dataset.p][p]==='1')d.children[p].classList.add('ici')})}}}
-function boucle(){if(!L.joue)return;L.maj();if(film)film.image();dessine();if(film&&L.pos>=L.P.total)return film.fin();requestAnimationFrame(boucle)}
+function boucle(t){if(!L.joue)return;if(tropTot(t))return requestAnimationFrame(boucle);L.maj();if(film)film.image();dessine();if(film&&L.pos>=L.P.total)return film.fin();requestAnimationFrame(boucle)}
 L.onetat=()=>{$('play').innerHTML=ic(L.joue?'stop':'lire');$('play').setAttribute('aria-label',L.joue?'Arrêter':'Lecture');if(L.joue)requestAnimationFrame(boucle);else dessine()};
 let film=null;$('play').onclick=()=>L.joue?L.stop():L.lire();
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||film)return;if(e.code==='Space'&&!/^(BUTTON|SELECT|INPUT|A)$/.test(e.target.tagName)){e.preventDefault();$('play').click()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&e.target.type!=='text'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}});
@@ -197,7 +197,7 @@ function guitare(){const c=S.ch[sel],g=doigte(c);if(!g){$('gtr').innerHTML='<tex
 
 // ---------- Mélodie
 const LG=34;let cols=8;
-const grille=toile($('grille'),(c,w,h)=>{cols=8;const tot=Math.ceil(L.P.total/2),np=Math.ceil(tot/cols);page=borne(page,0,np-1);if(L.joue)page=Math.min(np-1,Math.floor(mod(L.pos,L.P.total)/2/cols));$('mes').textContent=`Mesure ${page+1} sur ${np}`;$('mg').disabled=!page;$('md').disabled=page>=np-1;
+const grille=toile($('grille'),(c,w,h)=>{cols=8;const tot=Math.ceil(L.P.total/2),np=Math.ceil(tot/cols);page=borne(page,0,np-1);if(L.joue)page=Math.min(np-1,Math.floor(mod(L.pos,L.P.total)/2/cols));const me=`Mesure ${page+1} sur ${np}`;if(me!==$('mes').textContent){$('mes').textContent=me;$('mg').disabled=!page;$('md').disabled=page>=np-1}
   const kw=(w-LG)/cols,kh=h/RANG,o=page*cols,X=s=>LG+(s-o)*kw,Y=d=>h-(d+1)*kh;c.font='500 13px "Host Grotesk",sans-serif';c.textBaseline='middle';
   for(let d=0;d<RANG;d++){const m=degre(S,d);c.fillStyle=d%7===0?TH().encre:TH().doux;c.fillText(dire(S,fond(S,m%12)),0,Y(d)+kh/2+1);
     for(let s=o;s<Math.min(o+cols,tot);s++){c.fillStyle=sons(S.ch[quel(L.P,s*2)]).includes(m%12)?TH().c1:TH().c0;c.fillRect(X(s)+1,Y(d)+1,kw-2,kh-2)}}
