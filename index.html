@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glisse, le studio d'accords</title>
+<meta name="description" content="Compose des accords, une mélodie et une batterie dans ton navigateur, et regarde chaque note glisser vers la suivante.">
+<meta name="theme-color" content="#141414">
+<script>try{if(localStorage.getItem('glisse-theme')==='clair')document.documentElement.dataset.theme='clair'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{min-height:100svh;display:grid;grid-template-rows:auto auto minmax(300px,1fr)}
+.hero header{padding-block:clamp(28px,7vh,84px) 0;display:grid;gap:26px}.hero h1{max-width:9em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta .ic{width:20px;height:20px;margin-left:-6px}
+#rib{height:100%}
+.partie{padding-block:clamp(72px,12vw,150px) 0;display:grid;gap:clamp(24px,4vw,48px)}
+.partie .mots{display:grid;gap:14px}.partie p{font-size:clamp(17px,1.7vw,20px);color:var(--doux);max-width:36em}
+#mel{height:clamp(190px,30vw,360px)}#bat{height:clamp(170px,24vw,280px)}
+.fins{padding-block:clamp(72px,12vw,150px)}.fins ul{list-style:none;margin:36px 0 44px;padding:0}.fins li{border-top:1px solid var(--trait);padding:20px 0;display:grid;grid-template-columns:minmax(84px,1fr) 2fr;gap:16px;align-items:baseline}.fins li b{font-weight:500;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.03em}.fins li span{color:var(--doux)}
+@media (min-width:800px){.partie .mots{grid-template-columns:1fr 1fr;align-items:end}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <nav class="haut large"><a class="marque" href="./">Glisse</a><a href="galerie.html">Galerie</a><a href="studio.html">Studio</a><button class="rond" id="theme" style="margin:0 -11px 0 -14px"></button></nav>
+ <header class="large"><h1>Des accords qui glissent</h1><div class="cta"><a class="b" href="studio.html">Ouvrir le studio</a><button class="b clair" id="ec"></button></div></header>
+ <canvas id="rib" role="img" aria-label="Cinq voix colorées glissent d'un accord à l'autre, une mélodie noire au-dessus"></canvas>
+</div>
+<section class="partie large"><div class="mots"><h2>Pose une mélodie sans fausse note</h2><p>La grille ne contient que les notes de ta tonalité. Touche une case, allonge-la du doigt, et change de tonalité quand tu veux : tout suit.</p></div><canvas id="mel" role="img" aria-label="Grille de mélodie"></canvas></section>
+<section class="partie large"><div class="mots"><h2>Ajoute une batterie</h2><p>House, trap, boom bap ou techno en un geste. Ensuite, modifie chaque coup, le swing et le kit.</p></div><canvas id="bat" role="img" aria-label="Grille de batterie"></canvas></section>
+<section class="fins large"><h2>Repars avec</h2><ul><li><b>Vidéo</b><span>Verticale, avec les lignes animées, prête pour TikTok.</span></li><li><b>WAV</b><span>La boucle entière, pour un montage ou un sample.</span></li><li><b>MIDI</b><span>Accords, mélodie et batterie, à ouvrir dans FL Studio ou Ableton.</span></li><li><b>Lien</b><span>Celui qui l'ouvre tombe sur ton projet et peut le continuer.</span></li></ul><div class="cta"><a class="b" href="studio.html">Ouvrir le studio</a><a class="b clair" href="galerie.html">Écouter la galerie</a></div></section>
+<footer class="large"><span>Gratuit et sans compte. Tes projets restent dans ton navigateur.</span><a href="galerie.html">Galerie</a><a href="studio.html">Studio</a></footer>
+<script src="moteur.js"></script>
+<script>
+{
+const L=new Lecteur(EXEMPLES[1]),S=L.S,fixe=matchMedia('(prefers-reduced-motion:reduce)').matches;L.pos=9;
+const T=[toile($('rib'),(c,w,h)=>rubans(c,0,0,w,h,L,{ep:w>720?13:9,vue:w>720?46:30,ph:w>720?.42:.4})),
+ toile($('mel'),(c,w,h)=>{const n=w>720?32:16,p=mod(L.pos,64)/2,o=Math.floor(p/n)*n,kw=w/n,kh=h/9;for(let d=1;d<10;d++)for(let s=0;s<n;s++){c.fillStyle=sons(S.ch[quel(L.P,(s+o)*2)]).includes(degre(S,d)%12)?TH().c1:TH().c0;c.fillRect(s*kw+1,h-d*kh+1,kw-2,kh-2)}for(const [s,d,l] of L.P.mel){if(s<o||s>=o+n)continue;c.fillStyle=p>=s&&p<s+l?COL[1]:TH().encre;c.beginPath();c.roundRect((s-o)*kw+1,h-d*kh+1,l*kw-2,kh-2,5);c.fill()}}),
+ toile($('bat'),(c,w,h)=>{const R=PISTES.filter(([k])=>S.dr[k].includes('1')),kw=w/16,kh=h/R.length,p=Math.floor(mod(L.pos,L.P.total))%16;R.forEach(([k],r)=>{for(let i=0;i<16;i++){const on=S.dr[k][i]==='1',ra=Math.min(kw,kh)*.38;c.fillStyle=on?(i===p?COL[r]:TH().encre):TH().c1;c.beginPath();c.arc((i+.5)*kw,(r+.5)*kh,on?(i===p?ra*1.15:ra):ra*.42,0,7);c.fill()}})})];
+const vus=new Set(),io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?vus.add(e.target.id):vus.delete(e.target.id)));['rib','mel','bat'].forEach(i=>io.observe($(i)));
+boutonTheme(()=>T.forEach(t=>t.f?.()));let d0=0;function image(t){const d=Math.min(.05,(t-d0)/1000);d0=t;if(L.joue)L.maj();else if(!fixe)L.pos+=d*4.2;if(L.joue||!fixe)['rib','mel','bat'].forEach((i,k)=>vus.has(i)&&T[k].f());requestAnimationFrame(image)}requestAnimationFrame(image);
+(L.onetat=()=>$('ec').innerHTML=ic(L.joue?'stop':'lire')+(L.joue?'Arrêter':'Écouter'))();$('ec').onclick=()=>L.joue?L.stop():L.lire(L.P.start[quel(L.P,L.pos)]);
+}
+</script>
+</body>
+</html>

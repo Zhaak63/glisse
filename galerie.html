@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galerie Glisse</title>
+<meta name="description" content="Écoute les boucles des autres et ouvre-les dans le studio pour les continuer.">
+<meta name="theme-color" content="#141414">
+<script>try{if(localStorage.getItem('glisse-theme')==='clair')document.documentElement.dataset.theme='clair'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+header{padding-block:clamp(28px,6vw,72px) clamp(28px,4vw,52px)}h1{font-size:clamp(44px,8vw,88px)}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px}.bar h2{font-size:26px}.bar div{display:flex;gap:18px}.bar button{color:var(--doux);font-weight:500;min-height:44px}.bar [aria-pressed=true]{color:var(--encre)}
+article{border-top:1px solid var(--trait);padding-block:22px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px;align-items:center}
+article .jouer{width:52px;height:52px;border-radius:50%;background:var(--encre);color:var(--fond);display:grid;place-items:center}
+article canvas{grid-column:1/-1;height:130px;margin-top:10px}article h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}article p{color:var(--doux);font-size:15px}
+.liens{grid-column:1/-1;display:flex;gap:20px;font-weight:500;font-size:15px}.liens a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+section{padding-bottom:64px}#etat{color:var(--doux);border-top:1px solid var(--trait);padding-block:22px;max-width:36em}
+@media (min-width:860px){article{grid-template-columns:52px 260px minmax(0,1fr) auto}article canvas{grid-column:auto;margin:0;height:110px}.liens{grid-column:auto;flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<nav class="haut large"><a class="marque" href="./">Glisse</a><a href="galerie.html" aria-current="page">Galerie</a><a href="studio.html">Studio</a><button class="rond" id="theme" style="margin:0 -11px 0 -14px"></button></nav>
+<header class="large"><h1>Écoute, puis continue</h1></header>
+<main class="large">
+<section><div class="bar"><h2>Vos créations</h2><div id="tri" hidden><button data-t="at" aria-pressed="true">Récentes</button><button data-t="j" aria-pressed="false">Aimées</button></div></div><p id="etat">Chargement…</p><div id="pub"></div></section>
+<section><div class="bar"><h2>Exemples du studio</h2></div><div id="exe"></div></section>
+</main>
+<footer class="large"><span>Pour publier, ouvre Exporter dans le studio.</span><a href="studio.html">Studio</a></footer>
+<script src="moteur.js"></script>
+<script>
+{
+let actif=null;const dessins=new Set();boutonTheme(()=>dessins.forEach(t=>t.f?.()));
+function carte({s,par,lien,j}){const a=document.createElement('article'),L=new Lecteur(s);L.pos=L.P.start[1]?L.P.start[1]+5:5;a.innerHTML='<button class="jouer"></button><div><h3></h3><p></p></div><canvas aria-hidden="true"></canvas><div class="liens"><a>Ouvrir dans le studio</a></div>';
+  a.querySelector('h3').textContent=s.nom;a.querySelector('p').textContent=(par?par+', ':'')+nomTon(s)+', '+s.bpm+' BPM';a.querySelector('.liens a').href='studio.html#'+coder(s);
+  if(lien){const l=document.createElement('a');l.href=lien;l.target='_blank';l.rel='noopener';l.textContent=j?`Aimer (${j})`:'Aimer';a.querySelector('.liens').append(l)}
+  const b=a.querySelector('.jouer'),t=toile(a.querySelector('canvas'),(c,w,h)=>rubans(c,0,0,w,h,L,{ep:5,vue:w>600?80:52,ph:.3}));const im=()=>{if(!L.joue)return;L.maj();t.f();requestAnimationFrame(im)};
+  dessins.add(t);
+  (L.onetat=()=>{b.innerHTML=ic(L.joue?'stop':'lire');b.setAttribute('aria-label',(L.joue?'Arrêter ':'Écouter ')+s.nom);if(L.joue)requestAnimationFrame(im);else t.f?.()})();
+  b.onclick=()=>{if(L.joue)return L.stop();if(actif&&actif!==L&&actif.joue)actif.stop();actif=L;L.lire(L.neuf?undefined:0);L.neuf=1};return a}
+$('exe').append(...EXEMPLES.map(s=>carte({s})));
+// Les créations sont des issues GitHub qui portent l'étiquette « galerie ».
+let P=[];const trie=k=>{actif?.joue&&actif.stop();$('pub').replaceChildren(...P.toSorted((a,b)=>b[k]-a[k]).map(carte))};
+(async()=>{const d=depot(),e=$('etat');if(!d)return e.textContent='Les créations apparaîtront ici quand le site sera en ligne sur GitHub.';
+  try{let l=null;const k='galerie:'+d;try{const c=JSON.parse(sessionStorage.getItem(k));if(c&&Date.now()-c.t<3e5)l=c.l}catch{}
+    if(!l){const r=await fetch(`https://api.github.com/repos/${d}/issues?labels=galerie&state=all&per_page=60`);if(!r.ok)throw r.status;l=(await r.json()).filter(i=>!i.pull_request).map(i=>({n:i.title,b:i.body,u:i.user?.login,l:i.html_url,j:i.reactions?.['+1']||0,at:Date.parse(i.created_at)}));try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),l}))}catch{}}
+    P=l.flatMap(i=>{const m=String(i.b||'').match(/```glisse\s+([\w-]+)\s+```/),s=m&&decoder(m[1]);if(!s)return[];s.nom=String(i.n).slice(0,40);return[{s,par:String(i.u||''),lien:String(i.l).startsWith('https://github.com/')?i.l:null,j:+i.j||0,at:+i.at||0}]});
+    if(P.length){e.hidden=true;$('tri').hidden=P.length<2;trie('at')}else e.textContent="Rien pour l'instant. Publie la première création depuis le studio, dans Exporter."}
+  catch{e.textContent='GitHub ne répond pas pour le moment. Recharge la page dans quelques minutes.'}})();
+$('tri').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('tri').children].forEach(x=>x.setAttribute('aria-pressed',x===b));trie(b.dataset.t)};
+}
+</script>
+</body>
+</html>
